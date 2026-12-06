@@ -1,0 +1,36 @@
+# Sends the screenshots from the "VisualCI screenshots" workflow to VisualCI,
+# including those of pull requests from forks, which get no secrets. It never
+# checks out or runs a pull request's code: it only uploads the screenshots.
+name: VisualCI
+on:
+  workflow_run: # zizmor: ignore[dangerous-triggers] It runs no code from the pull request.
+    workflows: ["VisualCI screenshots"]
+    types: [completed]
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.workflow_run.id }}
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  send:
+    name: Send screenshots
+    if: github.event.workflow_run.conclusion == 'success'
+    permissions:
+      actions: read # Download the screenshots artifact.
+      pull-requests: read # Find the pull request the screenshots belong to.
+      contents: read # Allow checkout of the repository.
+    runs-on: ubuntu-latest
+    steps:
+      # The default branch: a pull request's commits are only fetched, so
+      # VisualCI finds the approved screenshots through their ancestors.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: DocSpring/visualci/clients/github-action@0892ba03e3c1456ee54a73512cdb6f12ffef9e24 # v0.2.34
+        with:
+          # A project token can only send screenshots to this VisualCI project.
+          token: ${{ secrets.VISUALCI_TOKEN }} # zizmor: ignore[secrets-outside-env]
+          artifact: visualci
+          upload: .
