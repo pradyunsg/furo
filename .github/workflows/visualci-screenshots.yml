@@ -1,0 +1,44 @@
+# Builds the docs and takes screenshots of the kitchen-sink pages (light and
+# dark, left to right and right to left). The VisualCI workflow sends them to
+# VisualCI, which compares each one with the approved version and shows what
+# changed for review. This workflow has no secrets, so it runs the same for
+# pull requests from forks.
+name: VisualCI screenshots
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  screenshots:
+    name: Kitchen-sink screenshots
+    permissions:
+      contents: read # Allow checkout of the repository.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "22"
+
+      # myst-parser 5 breaks the furo-demo directive ("Expected separator line
+      # containing only '+++'"), so the docs are built with myst-parser 4.
+      - run: pip install -r docs/requirements.txt "myst-parser<5" . playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: sphinx-build -b dirhtml docs/ build/docs
+      - run: python tests/visualci/screenshots.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: visualci
+          path: visualci-out
+          if-no-files-found: error
