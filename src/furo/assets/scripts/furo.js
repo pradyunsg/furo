@@ -155,8 +155,25 @@ function setupTheme() {
   });
 }
 
+function setupSidebarSearch() {
+  const drawer = document.querySelector(".sidebar-drawer");
+  const search = drawer?.querySelector(".sidebar-search");
+  const navigationToggle = document.getElementById("__navigation");
+  const tocToggle = document.getElementById("__toc");
+  if (!search || !navigationToggle) return;
+
+  search.addEventListener("focus", () => {
+    // Sphinx's search shortcut focuses this input even when the drawer is
+    // off screen. On small screens, reveal it without adding another shortcut.
+    if (getComputedStyle(drawer).position !== "fixed") return;
+    if (tocToggle) tocToggle.checked = false;
+    navigationToggle.checked = true;
+  });
+}
+
 function setup() {
   setupTheme();
+  setupSidebarSearch();
   setupScrollHandler();
   setupScrollSpy();
 }
