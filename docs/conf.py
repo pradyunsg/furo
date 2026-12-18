@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import os
 import sys
+from pathlib import Path
 from typing import Any
 
 # add the demo python code to the path, so that it can be used to demonstrate
@@ -125,23 +126,22 @@ html_context: dict[str, Any] = {}
 RTD_TESTING = False
 if RTD_TESTING or "FURO_RTD_TESTING" in os.environ:
     del html_theme_options["footer_icons"]
+    del html_theme_options["source_repository"]
+    del html_theme_options["source_branch"]
+    del html_theme_options["source_directory"]
 
-    html_css_files += [
-        "https://assets.readthedocs.org/static/css/readthedocs-doc-embed.css",
-        "https://assets.readthedocs.org/static/css/badge_only.css",
-    ]
-    html_js_files += [
-        "readthedocs-dummy.js",
-        "https://assets.readthedocs.org/static/javascript/readthedocs-doc-embed.js",
-    ]
-    html_context["READTHEDOCS"] = True
-    html_context["current_version"] = "latest"
-    html_context["conf_py_path"] = "/docs/"
-    html_context["display_github"] = True
-    html_context["github_user"] = "pradyunsg"
-    html_context["github_repo"] = "furo"
-    html_context["github_version"] = "main"
-    html_context["slug"] = "furo"
+    # https://docs.readthedocs.com/platform/stable/reference/environment-variables.html
+    os.environ |= {
+        "READTHEDOCS": "True",
+        "READTHEDOCS_PRODUCTION_DOMAIN": "app.readthedocs.org",
+        "READTHEDOCS_PROJECT": "furo",
+        "READTHEDOCS_GIT_CLONE_URL": "https://github.com/pradyunsg/furo",
+        "READTHEDOCS_VERSION_TYPE": "branch",
+        "READTHEDOCS_GIT_IDENTIFIER": "main",
+        "READTHEDOCS_REPOSITORY_PATH": os.fspath(
+            Path(__file__).resolve().parent.parent
+        ),
+    }
 
 FONT_AWESOME_TESTING = False
 if FONT_AWESOME_TESTING:

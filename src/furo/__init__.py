@@ -19,6 +19,7 @@ from sphinx.errors import ConfigError
 from sphinx.highlighting import PygmentsBridge
 from sphinx.transforms.post_transforms import SphinxPostTransform
 
+from . import readthedocs
 from .navigation import get_navigation_tree
 
 if TYPE_CHECKING:
@@ -173,6 +174,7 @@ def _html_page_context(
     doctree: Any,
 ) -> None:
     _fix_canonical_url(app, pagename, context)
+    readthedocs.add_context(app, context)
 
     # Basic constants
     context["furo_version"] = __version__
