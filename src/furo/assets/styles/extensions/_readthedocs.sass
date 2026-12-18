@@ -1,7 +1,7 @@
-// This file contains the styles used for tweaking how ReadTheDoc's embedded
+// This file contains the styles used for tweaking how Read the Docs' embedded
 // contents would show up inside the theme.
 
-#furo-sidebar-ad-placement
+#ethical-ad-placement
   padding: var(--sidebar-item-spacing-vertical) var(--sidebar-item-spacing-horizontal)
   .ethical-sidebar
     // Remove the border and box-shadow.
@@ -18,59 +18,43 @@
   .ethical-callout a
     color: var(--color-foreground-secondary) !important
 
-#furo-readthedocs-versions
-  position: static
-  width: 100%
-  background: transparent
+// Read the Docs addons, themed via the custom properties of their web components.
+// The rest (fixed positioning, logos) is in shadow DOM, see `restyleReadTheDocs` in furo.js.
+readthedocs-flyout
+  --readthedocs-flyout-background-color: transparent
+  --readthedocs-flyout-font-family: inherit
+  --readthedocs-flyout-divider-color: var(--color-background-border)
+  --readthedocs-flyout-color: var(--color-foreground-muted)
+  --readthedocs-flyout-current-version-color: var(--color-brand-primary)
+  --readthedocs-flyout-section-heading-color: var(--color-foreground-muted)
+  --readthedocs-flyout-link-color: var(--color-brand-content)
+  --readthedocs-flyout-item-link-color: var(--color-sidebar-link-text)
   display: block
+  padding: var(--sidebar-item-spacing-vertical) var(--sidebar-item-spacing-horizontal)
+  font-size: var(--sidebar-item-font-size)
+  &:not(:defined)
+    display: none
 
-  // Make the background color fit with the theme's aesthetic.
-  .rst-versions
-    background: rgb(26, 28, 30)
-
-  .rst-current-version
-    cursor: unset
-    background: var(--color-sidebar-item-background)
-    &:hover
-      background: var(--color-sidebar-item-background)
-    .fa-book
-      color: var(--color-foreground-primary)
-
-  > .rst-other-versions
-    padding: 0
-    small
-      opacity: 1
-
-  .injected
-    .rst-versions
-      position: unset
-
-  &:hover,
-  &:focus-within
-    box-shadow: 0 0 0 1px var(--color-sidebar-background-border)
-
-    .rst-current-version
-      // Undo the tweaks done in RTD's CSS
-      font-size: inherit
-      line-height: inherit
-      height: auto
-      text-align: end
-      padding: 12px
-
-      // Match the rest of the body
-      background: #1a1c1e
-
-      .fa-book
-        float: inline-start
-        color: white
-
-    .fa-caret-down
-      display: none
-
-    .rst-current-version,
-    .rst-other-versions,
-    .injected
-      display: block
-
-    > .rst-current-version
-      display: none
+readthedocs-search
+  --readthedocs-search-font-family: var(--font-stack)
+  --readthedocs-search-code-font-family: var(--font-stack--monospace)
+  --readthedocs-search-color: var(--color-foreground-primary)
+  --readthedocs-search-link-color: var(--color-brand-content)
+  --readthedocs-search-content-background-color: var(--color-background-primary)
+  --readthedocs-search-content-border-color: var(--color-background-border)
+  --readthedocs-search-filters-border-color: var(--color-background-border)
+  --readthedocs-search-input-background-color: var(--color-sidebar-search-background)
+  --readthedocs-search-footer-background-color: var(--color-background-secondary)
+  --readthedocs-search-footer-color: var(--color-foreground-muted)
+  --readthedocs-search-footer-code-background-color: var(--color-inline-code-background)
+  --readthedocs-search-footer-code-border-color: var(--color-background-border)
+  --readthedocs-search-result-background-color: var(--color-background-primary)
+  --readthedocs-search-result-active-background-color: var(--color-background-hover)
+  --readthedocs-search-result-border-color: var(--color-background-border)
+  --readthedocs-search-result-color: var(--color-foreground-primary)
+  --readthedocs-search-result-heading-color: var(--color-foreground-primary)
+  --readthedocs-search-result-subheading-color: var(--color-foreground-secondary)
+  --readthedocs-search-result-highlight-color: var(--color-brand-content)
+  --readthedocs-search-result-icon-color: var(--color-foreground-muted)
+  --readthedocs-search-badge-background-color: var(--color-background-hover)
+  --readthedocs-search-badge-color: var(--color-foreground-primary)

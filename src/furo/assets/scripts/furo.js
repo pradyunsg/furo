@@ -107,6 +107,60 @@ function cycleThemeOnce() {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
+// Read the Docs addons
+////////////////////////////////////////////////////////////////////////////////
+// Add CSS to the shadow roots of an addon's elements, existing and future
+// (e.g. `<readthedocs-search>` is only created once the addon data arrives).
+function restyleReadTheDocs(name, css) {
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync(css);
+  const adopt = (root) => {
+    root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+  };
+  customElements.whenDefined(name).then((cls) => {
+    for (const { shadowRoot } of document.querySelectorAll(name)) {
+      if (shadowRoot) adopt(shadowRoot);
+    }
+    const { createRenderRoot } = cls.prototype;
+    cls.prototype.createRenderRoot = function () {
+      const root = createRenderRoot.call(this);
+      adopt(root);
+      return root;
+    };
+  });
+}
+
+function setupReadTheDocs() {
+  // The RTD logos are <img>s of single-colour SVGs (light in the flyout, dark in the search),
+  // so they vanish on one of our backgrounds: filter both to a mid grey that works on either.
+  // flyout.css hardcodes things no custom property can override, e.g. `.container { position: fixed }`.
+  restyleReadTheDocs(
+    "readthedocs-flyout",
+    `
+    .container { position: static; max-width: none; max-height: none; }
+    header > span svg.icon { color: var(--readthedocs-flyout-color); }
+    header > img.logo { filter: brightness(0.5); }
+    `,
+  );
+  restyleReadTheDocs(
+    "readthedocs-search",
+    `.credits img { filter: invert(1) brightness(0.6); }`,
+  );
+
+  // https://docs.readthedocs.com/platform/stable/addons.html#integrate-with-search-as-you-type
+  document.addEventListener("readthedocs-addons-data-ready", (event) => {
+    const { addons } = event.detail.data();
+    if (!addons.search?.enabled) return;
+    // Delegated: this event can fire before the sidebar exists.
+    document.addEventListener("focusin", ({ target }) => {
+      if (!target.matches("input.sidebar-search")) return;
+      target.blur();
+      document.dispatchEvent(new CustomEvent("readthedocs-search-show"));
+    });
+  });
+}
+
+////////////////////////////////////////////////////////////////////////////////
 // Setup
 ////////////////////////////////////////////////////////////////////////////////
 function setupScrollHandler() {
@@ -173,4 +227,6 @@ function main() {
   setup();
 }
 
+// Outside of `main`: the addons can fire their data event before DOMContentLoaded.
+setupReadTheDocs();
 document.addEventListener("DOMContentLoaded", main);
