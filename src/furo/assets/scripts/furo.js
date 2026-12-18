@@ -150,6 +150,10 @@ function setupReadTheDocs() {
   // https://docs.readthedocs.com/platform/stable/addons.html#integrate-with-search-as-you-type
   document.addEventListener("readthedocs-addons-data-ready", (event) => {
     const { addons } = event.detail.data();
+    // Each addon can be disabled in the project's RTD settings.
+    if (addons.flyout?.enabled) {
+      document.documentElement.classList.add("readthedocs-flyout-enabled");
+    }
     if (!addons.search?.enabled) return;
     // Delegated: this event can fire before the sidebar exists.
     document.addEventListener("focusin", ({ target }) => {

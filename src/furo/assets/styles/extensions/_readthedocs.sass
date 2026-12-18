@@ -29,11 +29,12 @@ readthedocs-flyout
   --readthedocs-flyout-section-heading-color: var(--color-foreground-muted)
   --readthedocs-flyout-link-color: var(--color-brand-content)
   --readthedocs-flyout-item-link-color: var(--color-sidebar-link-text)
-  display: block
+  // Hidden unless RTD reports the addon as enabled (furo.js), so no empty padding shows.
+  display: none
   padding: var(--sidebar-item-spacing-vertical) var(--sidebar-item-spacing-horizontal)
   font-size: var(--sidebar-item-font-size)
-  &:not(:defined)
-    display: none
+  .readthedocs-flyout-enabled &
+    display: block
 
 readthedocs-search
   --readthedocs-search-font-family: var(--font-stack)
