@@ -138,7 +138,9 @@ if RTD_TESTING or "FURO_RTD_TESTING" in os.environ:
         "READTHEDOCS_GIT_CLONE_URL": "https://github.com/pradyunsg/furo",
         "READTHEDOCS_VERSION_TYPE": "branch",
         "READTHEDOCS_GIT_IDENTIFIER": "main",
-        "READTHEDOCS_REPOSITORY_PATH": os.fspath(Path(__file__).resolve().parent.parent),
+        "READTHEDOCS_REPOSITORY_PATH": os.fspath(
+            Path(__file__).resolve().parent.parent
+        ),
     }
 
 FONT_AWESOME_TESTING = False
