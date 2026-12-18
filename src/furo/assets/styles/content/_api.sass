@@ -54,6 +54,11 @@ dl[class]:not(.option-list):not(.field-list):not(.footnote):not(.glossary):not(.
   padding-inline-start: 3em
   text-indent: -2.5em
 
+  // Sphinx uses a separate parameter list for multiline signatures.
+  &:has(> dl)
+    padding-inline-start: 0.5em
+    text-indent: 0
+
   border-radius: 0.25rem
 
   background: var(--color-api-background)
