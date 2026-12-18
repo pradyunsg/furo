@@ -1,3 +1,5 @@
+"""Tests for RTD integration."""
+
 import pytest
 
 from furo.readthedocs import repository_url

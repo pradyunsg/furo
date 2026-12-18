@@ -57,3 +57,4 @@ ignore = ["D203", "D213"]
 
 [tool.ruff.lint.per-file-ignores]
 "noxfile.py" = ["D"]
+"tests/*.py" = ["D"]
