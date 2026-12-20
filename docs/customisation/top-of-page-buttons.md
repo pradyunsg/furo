@@ -96,4 +96,23 @@ html_show_sourcelink = False
 
 If you wish to disable these default buttons, use {ref}`top_of_page_buttons` and set it to `[]`.
 
+## Hiding buttons on individual pages
+
+Set `hide-edit-this-page` or `hide-view-this-page` in a page's [file-wide metadata][sphinx-file-wide-metadata]. Each flag hides its corresponding button on that page. Set both to hide both buttons.
+
+````{tab} reStructuredText
+```rst
+:hide-edit-this-page:
+```
+````
+
+````{tab} Markdown (MyST)
+```yaml
+---
+hide-edit-this-page: true
+---
+```
+````
+
 [sphinx-html_theme_options]: https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-html_theme_options
+[sphinx-file-wide-metadata]: https://www.sphinx-doc.org/en/master/usage/restructuredtext/field-lists.html#metadata
