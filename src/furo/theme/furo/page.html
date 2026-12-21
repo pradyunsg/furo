@@ -85,11 +85,16 @@
               {{ warning("Got configuration for both 'top_of_page_button' and 'top_of_page_buttons', ignoring both and removing all top of page buttons.") }}
             {%- endif -%}
           {%- endif -%}
+          {%- set page_meta = meta or {} -%}
           {% for button in theme_top_of_page_buttons -%}
             {% if button == "view" %}
-            {%- include "components/view-this-page.html" with context -%}
+              {%- if "hide-view-this-page" not in page_meta -%}
+                {%- include "components/view-this-page.html" with context -%}
+              {%- endif -%}
             {% elif button == "edit" %}
-            {%- include "components/edit-this-page.html" with context -%}
+              {%- if "hide-edit-this-page" not in page_meta -%}
+                {%- include "components/edit-this-page.html" with context -%}
+              {%- endif -%}
             {% else %}
             {{ warning("Got an unsupported value in 'top_of_page_buttons' for theme configuration") }}
             {% endif %}
