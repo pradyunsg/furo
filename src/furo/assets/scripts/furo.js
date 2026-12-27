@@ -77,12 +77,16 @@ function setTheme(mode) {
   }
 
   document.body.dataset.theme = mode;
-  localStorage.setItem("theme", mode);
+  try {
+    localStorage.setItem("theme", mode);
+  } catch {
+    // The theme still applies to this page when storage is blocked or full.
+  }
   console.log(`Changed to ${mode} mode.`);
 }
 
 function cycleThemeOnce() {
-  const currentTheme = localStorage.getItem("theme") || "auto";
+  const currentTheme = document.body.dataset.theme || "auto";
   const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
 
   if (prefersDark) {

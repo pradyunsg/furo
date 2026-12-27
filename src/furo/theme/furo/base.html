@@ -92,7 +92,11 @@
   <body>
     {% block body %}
     <script>
-      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+      try {
+        document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+      } catch {
+        document.body.dataset.theme = "auto";
+      }
     </script>
     {% endblock %}
 
